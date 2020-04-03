@@ -1,0 +1,87 @@
+## 去除停用词
+
+#### remove_stopwords
+
+给定一串经过分词后的词汇组成的 list，去除其中的停用词。
+
+```
+>>> import jieba
+>>> import jionlp as jio
+>>> text = '《新华词典》，是一部以语文为主兼收百科的中型词典，适合中学师生及中等以上文化程度的读者使用。'
+>>> text_segs = jieba.cut(text)
+>>> res = jio.remove_stopwords(text_segs)
+>>> print(res)
+
+# ['新华', '词典', '一', '部', '语文', '主', '兼', '收', '百科', '中型',
+#  '词典', '适合', '中学', '师', '生', '文化', '程度', '读者', '使用']
+```
+- 词典使用 [新华词典](https://github.com/pwxcoo/chinese-xinhua) 项目中的若干词典综合而成。
+- 若须调整词典，需要进入工具包的 ```jionlp/dictionary/stopwords.txt``` 文件直接修改。
+
+## 文本分句
+
+给定一段文本，按照标点对其做分句。
+```
+>>> import jionlp as jio
+>>> text = '他说：“中华古汉语，泱泱大国，历史传承的瑰宝。。。”'
+>>> res = jio.split_sentence(text, criterion='fine')
+>>> print(res)
+
+# ['他说：', '“中华古汉语，', '泱泱大国，', '历史传承的瑰宝。。。”']
+```
+
+- 参数 criterion 分为 ```coarse```粗粒度 和 ```fine```细粒度 两种。
+- 引号的处理依照与前后文本结合紧密度来确定。
+
+
+## 地址解析
+
+#### parse_location
+
+给定一个（地址）字符串，识别其中的**省、市、县三级地名**。
+
+```
+# 例 1
+>>> import jionlp as jio
+>>> text = '武侯区红牌楼街19号红星大厦9楼2号'
+>>> res = jio.parse_location(text)
+>>> print(res)
+
+# {'province': '四川省',
+#  'city': '成都市',
+#  'county': '武侯区',
+#  'detail': '红牌楼街19号红星大厦9楼2号',
+#  'full_location': '四川省成都市武侯区红牌楼街19号红星大厦9楼2号',
+#  'orig_location': '武侯区红牌楼街19号红星大厦9楼2号'}
+
+# 例 2
+>>> text = '四川金阳2019年易地扶贫搬迁工程'
+>>> res = jio.parse_location(text)
+>>> print(res)
+
+# {'province': '四川省', 
+#  'city': '凉山彝族自治州', 
+#  'county': '金阳县', 
+#  'detail': '2019年易地扶贫搬迁工程', 
+#  'full_location': '四川省凉山彝族自治州金阳县2019年易地扶贫搬迁工程', 
+#  'orig_location': '四川金阳2019年易地扶贫搬迁工程'}
+
+```
+
+- 若字符串中缺少省市信息，可依据词典做自动补全，如上例1中，根据“武侯区” 补全 “四川、成都”。
+- 若字符串中仅有 “高新区”，无法做补全，则按原样返回结果。
+- 字符串不局限于地址，如上例2，若不包含任何地址，则返回为空。
+- 若地址名仅仅为简称，如上例2，会自动补全。
+- 词典位置：```jionlp/dictionary/china_location.txt```
+- 若地址中涉及多个省市县，则以最靠前的地址为准，仅匹配一个。
+
+
+
+
+
+
+
+
+
+
+
