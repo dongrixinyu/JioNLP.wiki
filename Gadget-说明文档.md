@@ -81,6 +81,7 @@
 - 若地址名仅仅为简称，如上例2，会自动补全。
 - 词典位置：```jionlp/dictionary/china_location.txt```，该词典从 [2020年中国行政区划](http://www.mca.gov.cn/article/sj/xzqh/2020/2020/202003061536.html)得到
 - 若地址中涉及多个省市县，则以最靠前的地址为准，仅匹配一个。
+- 该词典仅返回省、市、县三级，未包含镇（街道、镇、乡），社区（社区、村）级，后续考虑利用[2019年国家统计局行政区划](http://www.stats.gov.cn/tjsj/tjbz/tjyqhdmhcxhfdm/2019)制作。
 
 --------------
 
