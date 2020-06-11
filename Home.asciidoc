@@ -7,7 +7,7 @@
 
 ## 主要包括如下几个模块
 
-### 一、(https://github.com/dongrixinyu/JioNLP/wiki/Gadget-说明文档)[Gadget小工具集]
+### 一、[Gadget小工具集](https://github.com/dongrixinyu/JioNLP/wiki/Gadget-说明文档)
 - Gadget 小工具集内，提供了分句、去除停用词、繁简体转换、拼音、字形等常见功能。持续更新中...
 
 ### 二、(https://github.com/dongrixinyu/JioNLP/wiki/文件读写-说明文档)[文件读写]
