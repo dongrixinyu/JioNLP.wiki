@@ -204,4 +204,27 @@
 - 采用前向最大匹配的方式执行
 
 
+----------
+
+## 汉字转拼音
+
+#### pinyin
+
+给定一段文本，将其中的汉字标注汉语拼音，提供```standard(zhòng)``` 和 ```simple(zhong4)```两种模式：
+```
+>>> import jionlp as jio
+>>> text = '中华人民共和国。'
+>>> res1 = jio.pinyin(text)
+>>> res2 = jio.pinyin(text, formater='simple')
+>>> print(res1)
+>>> print(res2)
+
+# ['zhōng', 'huá', 'rén', 'mín', 'gòng', 'hé', 'guó', '<unk>']
+# ['zhong1', 'hua2', 'ren2', 'min2', 'gong4', 'he2', 'guo2', '<unk>']
+```
+
+- 对于非汉字字符，以及非常用汉字字符（如仅用于韩文和日文的汉字字符），该工具直接返回```<unk>```
+- ```standard``` 模式返回标准的汉语拼音。
+- ```simple``` 模式将字母和注音分离，更适合用于深度学习模型建模。
+- 采用正向最大匹配，优先匹配多音词汇和短语。
 
