@@ -211,3 +211,42 @@ NER 模型在训练好后，并行预测阶段，可以有若干种方法对模�
 - 其中，样例中的```func```指，输入模型规定最长序列```max_sen_len```的一个```batch_size``` 的句子序列集，输出其对应的 tag 标签。
 
 
+------------------------
+
+## 比较 NER 标注实体与模型预测实体之间的差异
+
+#### entity_compare
+
+NER 的标注数据，经过模型训练后，预测得到的实体结果，两者之间存在差异，该方法提供了比较两者之间差异的功能。
+
+```python
+>>> import jionlp as jio
+>>> text = '张三在西藏拉萨游玩！之后去新疆。'
+>>> labeled_entities = [
+        {'text': '张三', 'offset': [0, 2], 'type': 'Person'},
+        {'text': '西藏拉萨', 'offset': [3, 7], 'type': 'Location'}]
+>>> predicted_entities = [
+        {'text': '张三在', 'offset': [0, 3], 'type': 'Person'},
+        {'text': '西藏拉萨', 'offset': [3, 7], 'type': 'Location'},
+        {'text': '新疆', 'offset': [13, 15], 'type': 'Location'}]
+>>> res = jio.ner.entity_compare(
+        text, labeled_entities, predicted_entities， content_pad=1)
+>>> print(res)
+
+# [
+#     {'context': '张三在西', 
+#      'labeled_entity': {'text': '张三', 'offset': [0, 2], 'type': 'Person'},
+#      'predicted_entity': {'text': '张三在', 'offset': [0, 3], 'type': 'Person'}},
+#     {'context': '去新疆。',
+#      'labeled_entity': None,
+#      'predicted_entity': {'text': '新疆', 'offset': [13, 15], 'type': 'Location'}}
+
+```
+
+- 针对标注语料的实体，以及模型训练后预测得到的实体，往往存在不一致，找出这些标注不一致的数据，能够有效分析模型的预测能力，找出 bad case。
+- 提供了参数```context_pad(int)```，用于给出不一致实体对的上下文信息。
+
+
+
+
+
