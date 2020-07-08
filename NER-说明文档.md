@@ -175,9 +175,9 @@ NER 模型在训练好后，并行预测阶段，可以有若干种方法对模�
 >>> ... return token_lists
 
 >>> max_sen_len = 70
->>> token_batch_obj = TokenBatchBucket(func, max_sen_len=max_sen_len, batch_size=30)
->>> token_break_obj = TokenBreakLongSentence(token_batch_obj, max_sen_len=max_sen_len)
->>> token_split_obj= TokenSplitSentence(token_break_obj, max_sen_len=max_sen_len, combine_sentences=True)
+>>> token_batch_obj = jio.ner.TokenBatchBucket(func, max_sen_len=max_sen_len, batch_size=30)
+>>> token_break_obj = jio.ner.TokenBreakLongSentence(token_batch_obj, max_sen_len=max_sen_len)
+>>> token_split_obj = jio.ner.TokenSplitSentence(token_break_obj, max_sen_len=max_sen_len, combine_sentences=True)
 
 >>> res = token_split_obj(text_list, para=1)  # 补充 func 函数的参数
 
@@ -186,25 +186,25 @@ NER 模型在训练好后，并行预测阶段，可以有若干种方法对模�
 >>> # 2、分用样例：
 >>> # 允许 TokenSplitSentence, TokenBreakLongSentence 两者结合
 
->>> token_break_obj = TokenBreakLongSentence(token_batch_obj, max_sen_len=max_sen_len)
->>> token_split_obj= TokenSplitSentence(token_break_obj, max_sen_len=max_sen_len, combine_sentences=True)
+>>> token_break_obj = jio.ner.TokenBreakLongSentence(token_batch_obj, max_sen_len=max_sen_len)
+>>> token_split_obj = jio.ner.TokenSplitSentence(token_break_obj, max_sen_len=max_sen_len, combine_sentences=True)
 
 >>> res = token_break_obj(text_list, para=1)  # 补充 func 函数的参数
 
 ```
 
 - 原理说明：
-    - 1、将短句进行拼接，至接近最大序列长度。
+    - 1、**将短句进行拼接，至接近最大序列长度。**
         一般 NER 模型在输入模型前，须首先进行分句处理。但一般较短的句子，其上下文依赖
         少，不利于挖掘上下文信息；另一方面，需要大量的 pad 操作，限制了模型效率。因此
         须将较短的句子逐一拼接，至接近模型允许的序列最大长度。该方法主要由
         TokenSplitSentence 实现。
-    - 2、将超长句子进行重叠拆解，并使用规则对其进行合并。
+    - 2、**将超长句子进行重叠拆解，并使用规则对其进行合并。**
         输入的文本有一部分，长度超过模型允许序列最大长度，且无标点符号。这类句子一旦
         直接应用模型，一方面造成模型并行性能急剧下降，另一方面其模型效果也会下降。因此
         须将超长句子进行重叠拆分，然后再次利用规则合并，达到高速并行的效果。该方法已申
         请专利。由 TokenBreakLongSentence 实现。
-    - 3、将相近长度的句子拼接入一个 batch，提升模型的并行能力。
+    - 3、**将相近长度的句子拼接入一个 batch，提升模型的并行能力。**
         在 tensorflow 等框架中，动态处理 LSTM 等 RNN 序列，会以最长的序列为基准进行
         计算。因此，若句子长度均相近，长句和长句放入一个 batch，短句和短句放入一个
         batch，则会减少 pad 数量，提升模型的并行能力。由 TokenBatchBucket 实现。
