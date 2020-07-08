@@ -37,7 +37,7 @@
 >>> ner_entities =                 
         [{'text': '胡静静', 'offset': [0, 3], 'type': 'Person'},
          {'text': '水利局', 'offset': [4, 7], 'type': 'Orgnization'}]
->>> print(jio.entity2tag(token_list, ner_entities))
+>>> print(jio.ner.entity2tag(token_list, ner_entities))
 
 # ['B-Person', 'I-Person', 'E-Person', 'O', 'B-Orgnization',
 #  'I-Orgnization', 'E-Orgnization', 'O', 'O', 'O']
@@ -62,7 +62,7 @@
                   '利', '局', '工', '作', '。']  # 字或词级别
 >>> tags = ['B-Person', 'I-Person', 'E-Person', 'O', 'B-Orgnization',
             'I-Orgnization', 'E-Orgnization', 'O', 'O', 'O']
->>> print(tag2entity(token_list, tags))
+>>> print(jio.ner.tag2entity(token_list, tags))
         
 # [{'text': '胡静静', 'offset': [0, 3], 'type': 'Person'},
 #  {'text': '水利局', 'offset': [4, 7], 'type': 'Orgnization'}]]
@@ -91,7 +91,7 @@
         {'text': '胡静静', 'offset': [0, 3], 'type': 'Person'},
         {'text': '江西红叶建筑公司', 'offset': [5, 13], 'type': 'Company'}]
 >>> word_token_list = ['胡静静', '喜欢', '江西', '红叶', '建筑', '公司']
->>> print(char2word(char_entity_list, word_token_list))
+>>> print(jio.ner.char2word(char_entity_list, word_token_list))
 
 # [{'text': '胡静静', 'offset': [0, 1], 'type': 'Person'},
 #  {'text': '江西红叶建筑公司', 'offset': [2, 6], 'type': 'Company'}]
@@ -118,7 +118,7 @@
         {'type': 'Person', 'offset': [0, 1], 'text': '胡静静'},
         {'type': 'Company', 'offset': [2, 6], 'text': '江西红叶建筑公司'}]
 >>> word_token_list = ['胡静静', '喜欢', '江西', '红叶', '建筑', '公司']
->>> print(word2char(word_entity_list, word_token_list))
+>>> print(jio.ner.word2char(word_entity_list, word_token_list))
 
 # [{'text': '胡静静', 'offset': [0, 3], 'type': 'Person'},
 #  {'text': '江西红叶建筑公司', 'offset': [5, 13], 'type': 'Company'}]
@@ -127,4 +127,31 @@
 
 - 不支持批量处理，仅支持单条数据处理。
 - 所有转换在 entity 格式基础上。
+
+------------------------
+
+## 基于词典 NER
+
+#### LexiconNER
+
+给定各个类别的实体数据，采用基于 Trie 树的前向最大匹配方法，匹配找出文本中的实体。
+
+```python
+>>> import jionlp as jio
+>>> entity_dicts = {
+        'Person': ['张大山', '岳灵珊', '岳不群'],
+        'Organization': ['成都市第一人民医院', '四川省水利局']}
+>>> lexicon_ner = jio.ner.LexiconNER(entity_dicts)
+>>> text = '岳灵珊在四川省水利局上班。'
+>>> result = lexicon_ner(text)
+>>> print(result)
+
+# [{'type': 'Person', 'text': '岳灵珊', 'offset': [0, 3]},
+#  {'type': 'Organization', 'text': '四川省水利局', 'offset': [4, 10]}]
+
+```
+
+- 实体词典如上 ```entity_dicts``` 所示。
+- 所有匹配找出的实体均为 entity 格式。
+
 
