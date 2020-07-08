@@ -240,6 +240,7 @@ NER 的标注数据，经过模型训练后，预测得到的实体结果，两�
 #     {'context': '去新疆。',
 #      'labeled_entity': None,
 #      'predicted_entity': {'text': '新疆', 'offset': [13, 15], 'type': 'Location'}}
+# ]
 
 ```
 
