@@ -230,7 +230,7 @@ NER 的标注数据，经过模型训练后，预测得到的实体结果，两�
         {'text': '西藏拉萨', 'offset': [3, 7], 'type': 'Location'},
         {'text': '新疆', 'offset': [13, 15], 'type': 'Location'}]
 >>> res = jio.ner.entity_compare(
-        text, labeled_entities, predicted_entities， content_pad=1)
+        text, labeled_entities, predicted_entities， context_pad=1)
 >>> print(res)
 
 # [
