@@ -19,4 +19,8 @@
 ### 四、(https://github.com/dongrixinyu/JioNLP/wiki/词典加载-说明文档[词典加载])
 - 中文 NLP 中不可避免涉及到大量的词典，工具集提供了停用词词典、地名词典、成语词典、拼音词典、字形词典、歇后语词典、繁简体映射词典等等多种多样的词典信息加载。持续更新中...
 
+### 五、(https://github.com/dongrixinyu/JioNLP/wiki/NER-说明文档[NER工具集])
+- NER 任务处理时的工具集，包括词-字格式的转换，entity-tag之间的转换，基于词典的NER匹配，以及标注与模型的实体数据比对矫正。
 
+### 六、(https://github.com/dongrixinyu/JioNLP/wiki/情感分析-说明文档[情感分析])
+- 基于词典计算文本的情感正负面取值。
