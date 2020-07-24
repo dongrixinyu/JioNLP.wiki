@@ -22,7 +22,7 @@
 ### 五、(https://github.com/dongrixinyu/JioNLP/wiki/NER-说明文档[NER工具集])
 - NER 任务处理时的工具集，包括词-字格式的转换，entity-tag之间的转换，基于词典的NER匹配，以及标注与模型的实体数据比对矫正。
 
-### 六、(https://github.com/dongrixinyu/JioNLP/wiki/文本分类-说明文档[情感分析])
+### 六、(https://github.com/dongrixinyu/JioNLP/wiki/文本分类-说明文档[文本分类])
 - 文本分类的分析处理工具，包括分析朴素贝叶斯高频词汇、分割统计数据集内的类别分布等。
 
 ### 七、(https://github.com/dongrixinyu/JioNLP/wiki/情感分析-说明文档[情感分析])
