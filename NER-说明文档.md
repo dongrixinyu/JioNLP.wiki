@@ -249,6 +249,61 @@ NER 的标注数据，经过模型训练后，预测得到的实体结果，两�
 - 输入的文本和实体，必须以字符级别为基准，不可以用词汇级别为基准。
 
 
+------------------------
+
+## 分割数据集
+
+#### analyse_dataset
+
+针对 NER 的标注数据，分割其为训练、验证、测试集，并给出各个实体类型的统计信息，计算各子集的分布与全数据集分布的相对熵。
+
+```python
+>>> import jionlp as jio
+>>> dataset_x = ['马成宇在...', 
+                 '金融国力教育公司...', 
+                 '延平区人民法院曾经...',
+                 ...]
+>>> dataset_y = [[{'type': 'Person', 'text': '马成宇', 'offset': (0, 3)}],
+                 [{'type': 'Company', 'text': '国力教育公司', 'offset': (2, 8)}],
+                 [{'type': 'Organization', 'text': '延平区人民法院', 'offset': (0, 7)}],
+                 ...]
+>>> train_x, train_y, valid_x, valid_y, test_x, test_y, stats = \
+    ... jio.ner.analyse_dataset(dataset_x, dataset_y)
+>>> print(stats)
+
+    whole dataset:
+    Company                    573        39.68%
+    Person                     495        34.28%
+    Organization               376        26.04%
+    total                    3,000        100.00%
+
+    train dataset: 80.00%
+    Company                    464        40.38%
+    Person                     379        32.99%
+    Organization               306        26.63%
+    total                    2,400        100.00%
+
+    valid dataset: 5.00%
+    Person                      32        47.06%
+    Company                     22        32.35%
+    Organization                14        20.59%
+    total                      150        100.00%
+
+    test dataset: 15.00%
+    Company                     87        38.33%
+    Person                      84        37.00%
+    Organization                56        24.67%
+    total                      450        100.00%
+
+    train KL divergence: 0.000546, info dismatch: 0.03%
+    valid KL divergence: 0.048423, info dismatch: 3.10%
+    test KL divergence: 0.002364, info dismatch: 0.15%
+
+```
+
+- info dismatch 信息，百分比越小，说明数据子集类别分布越合理。
+
+
 
 
 
