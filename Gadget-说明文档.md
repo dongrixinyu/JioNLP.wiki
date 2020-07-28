@@ -277,3 +277,32 @@
 - 一些变形偏旁，如“艹”、“氵”等，直接使用其原意汉字替代，如“草”、“水”等。方便直接使用对应汉字的 embedding
 - 四角编码信息是基于笔画、位置信息构造的，与部首、结构信息有重复冗余之处。
 - 拆字部件未转化为标准汉字，仍以偏旁形式存在。
+
+
+----------
+
+## 关键短语抽取
+
+#### extract_keyphrase
+
+给定一段文本，返回其中的关键短语，默认为5个。
+
+```
+>>> import jionlp as jio
+>>> text = '朝鲜确认金正恩出访俄罗斯 将与普京举行会谈...'
+>>> key_phrases = jio.keyphrase.extract_keyphrase(text)
+>>> print(key_phrases)
+>>> print(jio.keyphrase.extract_keyphrase.__doc__)
+
+# ['俄罗斯克里姆林宫', '邀请金正恩访俄', '举行会谈',
+#  '朝方转交普京', '最高司令官金正恩']
+
+```
+
+- 原理简述：在 tfidf 方法提取的碎片化的关键词（默认使用 pkuseg 的分词工具）基础上，将在文本中相邻的关键词合并，并根据权重进行调整，同时合并较为相似的短语，并结合 LDA 模型，寻找突出主题的词汇，增加权重，组合成结果进行返回。
+- 参数较多，可调节部分也较灵活，可以参考 ```print(jio.keyphrase.extract_keyphrase.__doc__)```
+- 更细节的用法可以参考 [CKPE](https://github.com/dongrixinyu/chinese_keyphrase_extractor)
+
+
+
+
