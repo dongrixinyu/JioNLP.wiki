@@ -222,10 +222,10 @@ NER 的标注数据，经过模型训练后，预测得到的实体结果，两�
 ```python
 >>> import jionlp as jio
 >>> text = '张三在西藏拉萨游玩！之后去新疆。'
->>> labeled_entities = [
+>>> labeled_entities = [  # 人工标注实体
         {'text': '张三', 'offset': [0, 2], 'type': 'Person'},
         {'text': '西藏拉萨', 'offset': [3, 7], 'type': 'Location'}]
->>> predicted_entities = [
+>>> predicted_entities = [  # 模型预测实体
         {'text': '张三在', 'offset': [0, 3], 'type': 'Person'},
         {'text': '西藏拉萨', 'offset': [3, 7], 'type': 'Location'},
         {'text': '新疆', 'offset': [13, 15], 'type': 'Location'}]
