@@ -310,11 +310,10 @@
 
 #### BackTranslation、BaiduApi、XunfeiApi、GoogleApi、TecentApi、YoudaoApi、YoudaoFreeApi
 
-给定一段文本，利用各类大厂公开的免费 api，对文本数据做增强。
+给定一段文本，利用各类大厂公开的免费 api，对文本数据做增强。用户可在各大厂的云平台上自行申请密钥，填在接口的参数中。
 
 ```
 >>> import jionlp as jio
->>> text = '朝鲜确认金正恩出访俄罗斯 将与普京举行会谈...'
 >>> xunfei_api = jio.XunfeiApi(
         [{"appid": "5f5846b1",
           "api_key": "52465bb3de9a258379e6909c4b1f2b4b",
