@@ -338,11 +338,13 @@
          {'appid': '20200618000498778',
           'secretKey': 'raHalLakgYitNuzGOoBZ'}], gap_time=0.5)
 
+>>> print(baidu_api.__doc__)  # 查看接口说明
 >>> apis = [baidu_api, youdao_api, google_api,
             youdao_free_api, tencent_api, xunfei_api]
 
 >>> back_trans = jio.BackTranslation(mt_apis=apis)
 >>> text = '饿了么凌晨发文将推出新功能，用户可选择是否愿意多等外卖员 5 分钟，你愿意多等这 5 分钟吗？'
+>>> print(youdao_api(text))  # 使用接口做单次调用
 >>> result = back_trans(text)
 >>> print(result)
 
@@ -355,7 +357,7 @@
 
 - 原理简述：利用公开的大厂 API 对文本数据做回译增强，即完成从 **中文->外文->中文** 的翻译过程。
 - 该框架考虑了对各 API 的**语言种类支持**问题；**两次调用之间的等待时间**问题；等待**超时**问题；支持在 API 接口中输入**多个密钥**（appkey_obj）。
-- 该接口框架包括了常用的若干 API（BaiduApi、XunfeiApi、GoogleApi、TecentApi、YoudaoApi、YoudaoFreeApi），也支持自定义训练的模型 API 接口。具体见下。
+- 该接口框架包括了常用的若干 API（BaiduApi、XunfeiApi、GoogleApi、TecentApi、YoudaoApi、YoudaoFreeApi），也支持**自定义训练的模型 API 接口**。具体见下。
     - 自定义 API 接口接收一个 str 格式文本输入，输出对应的 str 格式翻译文本；
     - 自定义 API 须指定文本的源语言和目标翻译语言，如(zh, en) 和 (en, zh)；
     - 自定义 API 在请求调用报错后需要提供 ```raise Exeption``` 语句的异常抛出。
