@@ -304,5 +304,64 @@
 - 更细节的用法可以参考 [CKPE](https://github.com/dongrixinyu/chinese_keyphrase_extractor)
 
 
+----------
+
+## 回译数据增强
+
+#### BackTranslation、BaiduApi、XunfeiApi、GoogleApi、TecentApi、YoudaoApi、YoudaoFreeApi
+
+给定一段文本，利用各类大厂公开的免费 api，对文本数据做增强。
+
+```
+>>> import jionlp as jio
+>>> text = '朝鲜确认金正恩出访俄罗斯 将与普京举行会谈...'
+>>> xunfei_api = jio.XunfeiApi(
+        [{"appid": "5f5846b1",
+          "api_key": "52465bb3de9a258379e6909c4b1f2b4b",
+          "secret": "b21fdc62a7ed0e287f31cdc4bf4ab9a3"}])
+>>> tencent_api = jio.TencentApi(
+        [{"project_id": "0",
+          "secret_id": "AKID5zGGuInJwmLehbyKyYXGS3NXOXYLE96o",
+          "secret_key": "buwiGXXifLt888rKQLwGH3dsfsdmeCX"},  # 错误的 api
+         {"project_id": "0",
+          "secret_id": "AKID5zGGuInJwmLehbyKyYXGS3NXOXYLE",
+          "secret_key": "buwiGXXifLt888rKQLwGH3asuhFbmeCX"}])  # 错误的 api
+>>> youdao_free_api = jio.YoudaoFreeApi()
+>>> youdao_api = jio.YoudaoApi(
+        [{'appid': '39856bd56b482cfc',
+          'app_secret': '87XpTE63nBVnrR0b6Hy0aTDWlkoq2l4A'}])
+>>> google_api = jio.GoogleApi()
+>>> baidu_api = jio.BaiduApi(
+        [{'appid': '20200618000498778',
+          'secretKey': 'raHalLakgYitNuzGOoB2'},  # 错误的密钥
+         {'appid': '20200618000498778',
+          'secretKey': 'raHalLakgYitNuzGdsoB2'},  # 错误的密钥
+         {'appid': '20200618000498778',
+          'secretKey': 'raHalLakgYitNuzGOoBZ'}], gap_time=0.5)
+
+>>> apis = [baidu_api, youdao_api, google_api,
+            youdao_free_api, tencent_api, xunfei_api]
+
+>>> back_trans = jio.BackTranslation(mt_apis=apis)
+>>> text = '饿了么凌晨发文将推出新功能，用户可选择是否愿意多等外卖员 5 分钟，你愿意多等这 5 分钟吗？'
+>>> result = back_trans(text)
+>>> print(result)
+
+# ['饿了么将在凌晨推出一项新功能。用户可以选择是否愿意额外等待外卖人员5分钟。您想多等5分钟吗？', 
+#  '《饿了么》将在凌晨推出一档新节目。用户可以选择是否愿意等待餐饮人员多花5分钟。您愿意再等五分钟吗？', 
+#  'Ele.me将在早晨的最初几个小时启动一个新的功能。用户可以选择是否准备好再等5分钟。你不想再等五分钟吗？', 
+#  'Eleme将在清晨推出新的功能。用户可以选择是否愿意再等5分钟工作人员。你想再等五分钟吗？']
+
+```
+
+- 原理简述：利用公开的大厂 API 对文本数据做回译增强。
+- 该框架考虑了对各 API 的**语言种类支持**问题；**两次调用之间的等待时间**问题；等待**超时**问题；支持在 API 接口中输入**多个密钥**（appkey_obj）。
+- 该接口框架包括了常用的若干 API（BaiduApi、XunfeiApi、GoogleApi、TecentApi、YoudaoApi、YoudaoFreeApi），也支持自定义 API 接口。具体见下。
+    - 自定义 API 接口接收一个 str 格式文本，输出对应的 str 格式翻译文本；
+    - 自定义 API 须指定文本的源语言和目标翻译语言；
+    - 自定义 API 在请求调用报错后需要提供 ```raise Exeption``` 语句的异常抛出。
+- API 接口**支持多个密钥**，即申请若干个厂商的 API，混合在一起调用。框架接口自动选择可用密钥，忽略掉无效密钥。如上例中腾讯和百度的多个密钥。
+- 您可自己登录对应大厂的云平台，机器翻译服务页面，申请属于自己的 API 的密钥。使用更高效。
+- 若某些 API 接口效果不理想，可以随意选定和指定某个厂商的 API。
 
 
