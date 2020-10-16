@@ -64,19 +64,21 @@
 
 #### parse_location
 
-给定一个（地址）字符串，识别其中的**省、市、县三级地名**。
+给定一个（地址）字符串，识别其中的**省、市、县三级地名**，指定参数```town_village(bool)```，可获取**乡镇、村、社区两级详细地名**。
 
 ```
 # 例 1
 >>> import jionlp as jio
->>> text = '武侯区红牌楼街19号红星大厦9楼2号'
->>> res = jio.parse_location(text)
+>>> text = '武侯区红牌楼街道19号红星大厦9楼2号'
+>>> res = jio.parse_location(text, town_village=True)
 >>> print(res)
 
 # {'province': '四川省',
 #  'city': '成都市',
 #  'county': '武侯区',
-#  'detail': '红牌楼街19号红星大厦9楼2号',
+#  'town': '红牌楼街道',
+#  'village': None,
+#  'detail': '红牌楼街道19号红星大厦9楼2号',
 #  'full_location': '四川省成都市武侯区红牌楼街19号红星大厦9楼2号',
 #  'orig_location': '武侯区红牌楼街19号红星大厦9楼2号'}
 
@@ -98,9 +100,9 @@
 - 若字符串中仅有 “高新区”，无法做补全，则按原样返回结果。
 - 字符串不局限于地址，如上例2，若不包含任何地址，则返回为空。
 - 若地址名仅仅为简称，如上例2，会自动补全。
-- 词典位置：```jionlp/dictionary/china_location.txt```，该词典从 [2020年中国行政区划](http://www.mca.gov.cn/article/sj/xzqh/2020/2020/202003061536.html)得到
+- 词典位置：```jionlp/dictionary/china_location.txt```，该词典从 [2019年国家统计局行政区划](http://www.stats.gov.cn/tjsj/tjbz/tjyqhdmhcxhfdm/2019)得到
 - 若地址中涉及多个省市县，则以最靠前的地址为准，仅匹配一个。
-- 该词典仅返回省、市、县三级，未包含镇（街道、镇、乡），社区（社区、村）级，后续考虑利用[2019年国家统计局行政区划](http://www.stats.gov.cn/tjsj/tjbz/tjyqhdmhcxhfdm/2019)制作。
+- 该词典可返回省、市、县三级，再指定参数```town_village(bool)```，可获取**乡镇、村、社区两级详细地名**，但是乡镇、村社两级地址必须使用全名匹配，不支持简称；同时必须在省、市、县指定完全清晰的情况下才生效。
 
 -----------
 
