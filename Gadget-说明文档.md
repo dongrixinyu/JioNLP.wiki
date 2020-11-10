@@ -306,8 +306,29 @@
 - 参数较多，可调节部分也较灵活，可以参考 ```print(jio.keyphrase.extract_keyphrase.__doc__)```
 - 更细节的用法可以参考 [CKPE](https://github.com/dongrixinyu/chinese_keyphrase_extractor)
 
+----------
+
+## 抽取式文本摘要
+
+#### extract_summary
+
+给定一段文本，返回其抽取式的文本摘要，默认200字以内。
+
+```
+>>> import jionlp as jio
+>>> text = '海外网11月10日电当地时间9日，美国总统特朗普在推特上发文表示，美国国防部长马克·埃斯珀已经被开除。...'
+>>> res = jio.summary.extract_summary(text)
+>>> print(res)
+
+# 特朗普的推文写道：“马克 埃斯珀已经被开除。...
+```
+
+- 原理简述：为每个文本中的句子分配权重，权重计算包括 tfidf 方法的权重，以及 LDA 主题权重，以及 lead-3 得到位置权重，并在最后结合 MMR 模型对句子做筛选，得到抽取式摘要。（默认使用 pkuseg 的分词工具效果好）
+- 参数较多，可调节部分也较灵活，可以参考 ```print(jio.summary.extract_summary.__doc__)```
+- 本工具仍有很大提升空间，此处作为 baseline 。
 
 ----------
+
 
 ## 回译数据增强
 
