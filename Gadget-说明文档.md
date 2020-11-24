@@ -392,3 +392,34 @@
 - 若某些 API 接口效果不理想，可以随意选定若干或指定某个厂商的 API。
 
 
+-----------------------------
+
+## 电话号码归属地、运营商解析
+
+#### jio.phone_location
+
+给定一个电话号码字符串，识别其中的**省、市二级地名**，**手机运营商**。
+
+```
+>>> import jionlp as jio
+>>> text = '联系电话：13288568202. (021)32830431'
+>>> num_list = jio.extract_phone_number(text)
+>>> print(num_list)
+>>> res = [jio.phone_location(item['text']) for item in num_list]
+>>> print(res)
+
+# [{'text': '13288568202', 'offset': (5, 16), 'type': 'cell_phone'},
+   {'text': '(021)32830431', 'offset': (18, 31), 'type': 'landline_phone'}]
+
+# {'number': '(021)32830431', 'province': '上海', 'city': '上海', 'type': 'landline_phone'}
+# {'number': '13288568202', 'province': '广东', 'city': '揭阳',
+   'type': 'cell_phone', 'operator': '中国联通'}
+```
+
+- 要求输入的文本必须为电话号码字符串，若输入如 “3218177937821332”，很可能造成误识别，即，配合 ```jio.extract_phone_number``` 识别效果佳
+- 携号转网后，特定的手机号码会误识别
+- 词典定期更新
+
+
+
+
