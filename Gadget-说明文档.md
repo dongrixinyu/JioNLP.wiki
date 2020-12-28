@@ -449,5 +449,22 @@ while n < 10:
 - 词典定期更新
 
 
+-----------------------------
+
+## 查找帮助
+
+#### jio.help
+
+若不知道 JioNLP 有哪些功能，可根据命令行提示键入若干关键词做搜索。
+
+```
+>>> import jionlp as jio
+>>> jio.help()
+
+> please enter keywords in Chinese separated by space:数据增强
+> function name ==> jio.BackTranslation
+> 回译接口，集成多个公开免费试用机器翻译接 ...
+```
+
 
 
