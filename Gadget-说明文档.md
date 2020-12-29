@@ -363,6 +363,12 @@ while n < 10:
 #### BackTranslation、BaiduApi、XunfeiApi、GoogleApi、TecentApi、YoudaoApi、YoudaoFreeApi
 
 给定一段文本，利用各类大厂公开的免费 api，对文本数据做增强。用户可在各大厂的云平台上自行申请密钥，填在接口的参数中。
+各厂申请 API 地址如下：
+- [百度BaiduApi](https://api.fanyi.baidu.com/doc/21)
+- [有道YoudaoApi](http://ai.youdao.com/DOCSIRMA/html/自然语言翻译/API文档/文本翻译服务/文本翻译服务-API文档.html)
+- [腾讯TecentApi](https://cloud.tencent.com/document/product/551/15619)
+- [讯飞XunfeiApi](https://www.xfyun.cn/doc/nlp/xftrans/API.html)
+
 
 ```
 >>> import jionlp as jio
