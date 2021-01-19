@@ -100,7 +100,7 @@
 - 若字符串中仅有 “高新区”，无法做补全，则按原样返回结果。
 - 字符串不局限于地址，如上例2，若不包含任何地址，则返回为空。
 - 若地址名仅仅为简称，如上例2，会自动补全。
-- 词典位置：```jionlp/dictionary/china_location.txt```，该词典从 [2019年国家统计局行政区划](http://www.stats.gov.cn/tjsj/tjbz/tjyqhdmhcxhfdm/2019)得到
+- 词典位置：```jionlp/dictionary/china_location.txt```，该词典从 [2020年国家统计局行政区划](http://www.stats.gov.cn/tjsj/tjbz/tjyqhdmhcxhfdm/2020)得到
 - 若地址中涉及多个省市县，则以最靠前的地址为准，仅匹配一个。
 - 该词典可返回省、市、县三级，再指定参数```town_village(bool)```，可获取**乡镇、村、社区两级详细地名**，但是乡镇、村社两级地址必须使用全名匹配，不支持简称；同时必须在省、市、县指定完全清晰的情况下才生效。
 - 国内行政区划有变动，不支持旧地名的抽取。
