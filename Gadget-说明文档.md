@@ -380,7 +380,7 @@ while n < 10:
 - [有道YoudaoApi](http://ai.youdao.com/DOCSIRMA/html/自然语言翻译/API文档/文本翻译服务/文本翻译服务-API文档.html)
 - [腾讯TecentApi](https://cloud.tencent.com/document/product/551/15619)
 - [讯飞XunfeiApi](https://www.xfyun.cn/doc/nlp/xftrans/API.html)
-
+- **请注意：样例中的 api 参数并非全都可用，请注册账号在各个厂官网申请自己的 api 参数**
 
 ```
 >>> import jionlp as jio
