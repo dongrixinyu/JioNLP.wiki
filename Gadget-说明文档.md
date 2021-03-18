@@ -263,14 +263,13 @@
 
 #### char_radical
 
-给定一段文本，将其中的汉字标注**偏旁部首**与**字形结构**。字形结构分为 9 种，使用```jio.char_radical.get_structure_detail()```查看。
-同时给出**四角编码**与**拆字部件**信息。
+给定一段文本，将其中的汉字标注**偏旁部首**与**字形结构**。字形结构分为 9 种，使用```jio.STRUCTURE_DICT```查看。
+同时给出**四角编码**、**拆字部件**和**五笔编码**信息。
 ```
 >>> import jionlp as jio
 >>> text = '植树节是哪一天呢？'
->>> structures_dict = jio.STRUCTURE_DICT
 >>> res = jio.char_radical(text)
->>> print(structures_dict)
+>>> print(jio.STRUCTURE_DICT)
 >>> print(res)
 
 # {0: '一体结构', 1: '左右结构', 2: '上下结构', 3: '左中右结构', 4: '上中下结构', 
