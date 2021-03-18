@@ -304,6 +304,43 @@ NER 的标注数据，经过模型训练后，预测得到的实体结果，两�
 - info dismatch 信息，百分比越小，说明数据子集类别分布越合理。
 
 
+------------------------
 
+## 实体收集
+
+#### collect_dataset_entities
+
+将一个实体识别标注数据集（也包括其它同类型的序列标注任务，如主体抽取、要素抽取等）中的所有实体进行收集。
+
+```python
+>>> import json
+>>> import jionlp as jio
+>>> dataset_y = [[{'type': 'Person', 'text': '马成宇', 'offset': (0, 3)},
+                  {'type': 'Company', 'text': '百度', 'offset': (10, 12)},
+                  {'type': 'Company', 'text': '百度', 'offset': (20, 22)}],
+                 [{'type': 'Company', 'text': '国力教育公司', 'offset': (2, 8)}],
+                 [{'type': 'Organization', 'text': '延平区人民法院', 'offset': (0, 7)},
+                  {'type': 'Company', 'text': '百度', 'offset': (10, 12)},
+                  {'type': 'Company', 'text': '百度', 'offset': (20, 22)}]]
+>>> res = jio.ner.collect_dataset_entities(dataset_y)
+>>> print(json.dumps(res, ensure_ascii=False, indent=4, separators=(',', ':')))
+
+# {
+#     "Person":{
+#         "马成宇":1
+#     },
+#     "Company":{
+#         "百度":4,
+#         "国力教育公司":1
+#     },
+#     "Organization":{
+#         "延平区人民法院":1
+#     }
+# }
+```
+
+- 其中包括每个类型实体的频次，有可能同一实体，具有不同的类型，如“金华”既存在于人名，又存在于地名类型中。
+
+------------------------
 
 
