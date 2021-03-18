@@ -245,8 +245,8 @@
 >>> print(res2)
 >>> print(res3)
 
-# ['zhōng', 'huá', 'rén', 'mín', 'gòng', 'hé', 'guó', '<unk>']
-# ['zhong1', 'hua2', 'ren2', 'min2', 'gong4', 'he2', 'guo2', '<unk>']
+# ['zhōng', 'huá', 'rén', 'mín', 'gòng', 'hé', 'guó', '<py_unk>']
+# ['zhong1', 'hua2', 'ren2', 'min2', 'gong4', 'he2', 'guo2', '<py_unk>']
 # [{'consonant': 'zh', 'vowel': 'ong', 'tone': '1'}, 
 #  {'consonant': 'g', 'vowel': 'uo', 'tone': '2'}]
 ```
@@ -268,30 +268,31 @@
 ```
 >>> import jionlp as jio
 >>> text = '植树节是哪一天呢？'
->>> structures_dict = jio.char_radical.get_structure_detail()
+>>> structures_dict = jio.STRUCTURE_DICT
 >>> res = jio.char_radical(text)
 >>> print(structures_dict)
 >>> print(res)
 
 # {0: '一体结构', 1: '左右结构', 2: '上下结构', 3: '左中右结构', 4: '上中下结构', 
 #  5: '右上包围结构', 6: '左上包围结构', 7: '左下包围结构', 8: '全包围结构', 9: '半包围结构'}
-# [['木', 1, '44912', '木直'],
-#  ['木', 3, '44900', '木又寸'],
-#  ['草', 2, '44227', '竹卩'],
-#  ['日', 2, '60801', '日疋'],
-#  ['口', 1, '67027', '口那'],
-#  ['一', 0, '10000', '一'],
-#  ['大', 2, '10804', '一大'],
-#  ['口', 1, '67012', '口尼'],
-#  ['<cr_unk>', 0, '00000', '？']]
+# [{'radical': '木', 'structure': '左右结构', 'corner_coding': '44912', 'stroke_order': '木直', 'wubi_coding': 'SFHG'}
+#  {'radical': '木', 'structure': '左中右结构', 'corner_coding': '44900', 'stroke_order': '木又寸', 'wubi_coding': 'SCFY'}
+#  {'radical': '草', 'structure': '上下结构', 'corner_coding': '44227', 'stroke_order': '竹卩', 'wubi_coding': 'ABJ'}
+#  {'radical': '日', 'structure': '上下结构', 'corner_coding': '60801', 'stroke_order': '日疋', 'wubi_coding': 'JGHU'}
+#  {'radical': '口', 'structure': '左右结构', 'corner_coding': '67027', 'stroke_order': '口那', 'wubi_coding': 'KVFB'}
+#  {'radical': '一', 'structure': '一体结构', 'corner_coding': '10000', 'stroke_order': '一', 'wubi_coding': 'GGLL'}
+#  {'radical': '大', 'structure': '上下结构', 'corner_coding': '10804', 'stroke_order': '一大', 'wubi_coding': 'GDI'}
+#  {'radical': '口', 'structure': '左右结构', 'corner_coding': '67012', 'stroke_order': '口尼', 'wubi_coding': 'KNXN'}
+#  {'radical': '<cr_unk>', 'structure': '一体结构', 'corner_coding': '00000', 'stroke_order': '<so_unk>', 'wubi_coding': 'XXXX'}]
 
 ```
 
-- 对于非汉字字符，以及非常用汉字字符（如仅用于韩文和日文的汉字字符），该工具直接返回```<cr_unk>```
+- 对于非汉字字符，以及非常用汉字字符（如仅用于韩文和日文的汉字字符），该工具直接返回偏旁未定义```<cr_unk>```，字体结构```一体结构```，四角编码```00000```，笔画顺序```<so_unk>```，五笔编码```XXX```。
 - 一些汉字有多个偏旁部首，如“岡”，既包括“山”，也包括“冂”，其字本意为“山脊”，因此在指定偏旁时，指定为“山”。
 - 一些变形偏旁，如“艹”、“氵”等，直接使用其原意汉字替代，如“草”、“水”等。方便直接使用对应汉字的 embedding
 - 四角编码信息是基于笔画、位置信息构造的，与部首、结构信息有重复冗余之处。
 - 拆字部件未转化为标准汉字，仍以偏旁形式存在。
+- 五笔编码在一定程度上体现了汉字的结构。
 
 
 ----------
