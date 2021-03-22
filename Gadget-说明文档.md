@@ -317,6 +317,8 @@
 - 原理简述：在 tfidf 方法提取的碎片化的关键词（默认使用 pkuseg 的分词工具）基础上，将在文本中相邻的关键词合并，并根据权重进行调整，同时合并较为相似的短语，并结合 LDA 模型，寻找突出主题的词汇，增加权重，组合成结果进行返回。
 - 参数较多，可调节部分也较灵活，可以参考 ```print(jio.keyphrase.extract_keyphrase.__doc__)```
 - 更细节的用法可以参考 [CKPE](https://github.com/dongrixinyu/chinese_keyphrase_extractor)
+- ```pos_combine_weight.json```与```topic_word_weight.json```文件的计算方法参考[各文件的计算方法](https://github.com/dongrixinyu/chinese_keyphrase_extractor/wiki/%E5%90%84%E4%B8%AA%E7%BB%9F%E8%AE%A1%E6%96%87%E4%BB%B6%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95)
+
 
 ----------
 
