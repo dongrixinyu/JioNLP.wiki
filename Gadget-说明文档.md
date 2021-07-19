@@ -369,7 +369,7 @@ while n < 10:
 - 参数较多，可调节部分也较灵活，可以参考 ```print(jio.summary.extract_summary.__doc__)```
 - 本工具仍有很大提升空间，此处作为 baseline 。
 
-
+- ```pos_combine_weight.json```与```topic_word_weight.json```文件的计算方法参考[各文件的计算方法](https://github.com/dongrixinyu/chinese_keyphrase_extractor/wiki/%E5%90%84%E4%B8%AA%E7%BB%9F%E8%AE%A1%E6%96%87%E4%BB%B6%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95)
 -----------------------------
 
 ## 电话号码归属地、运营商解析
