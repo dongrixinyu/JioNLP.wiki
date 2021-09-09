@@ -343,4 +343,38 @@ NER 的标注数据，经过模型训练后，预测得到的实体结果，两�
 
 ------------------------
 
+## 时间实体抽取
+
+#### extract_time
+
+给定一篇文本，从中抽取出其中的时间实体（不依赖模型）。
+
+```python
+>>> import time
+>>> import json
+>>> import jionlp as jio
+>>> text = '''8月临近尾声，中秋、国庆两个假期已在眼前。2021年中秋节是9月21日，星期二。
+              有不少小伙伴翻看放假安排后，发现中秋节前要"补"假。
+              记者注意到，根据放假安排，9月18日（星期六）上班，9月19日至21日放假调休，也就是从周日开始放假3天。
+              由于中秋节后上班不到 10天，又将迎来一个黄金周—国庆长假，因此工作也就"安排"上了。
+              双节来袭，仍有人要坚守岗位。'''
+>>> res = jio.ner.extract_time(text, time_base=time.time() with_parsing=False)
+>>> print(json.dumps(res, ensure_ascii=False, indent=4, separators=(',', ':')))
+
+# {'text': '8月', 'offset': [41, 43], 'type': 'time_point'}
+# {'text': '中秋', 'offset': [48, 50], 'type': 'time_point'}
+# {'text': '国庆', 'offset': [51, 53], 'type': 'time_point'}
+# {'text': '2021年中秋节', 'offset': [62, 70], 'type': 'time_point'}
+# {'text': '9月21日', 'offset': [71, 76], 'type': 'time_point'}
+# {'text': '星期二', 'offset': [77, 80], 'type': 'time_point'}
+# {'text': '中秋节前', 'offset': [98, 102], 'type': 'time_span'}
+# {'text': '9月18日', 'offset': [136, 141], 'type': 'time_point'}
+# {'text': '星期六', 'offset': [142, 145], 'type': 'time_point'}
+# {'text': '9月19日至21日', 'offset': [149, 158], 'type': 'time_span'}
+
+```
+
+- 返回结果与 ner 格式相同，其中，`type`类型指示了该实体的具体类型，包括**时间点、时间范围、时间段，时间周期**四种类型。
+- 参数`time_base`用于时间解析时提供**时间基**，而`with_parsing(bool)`用于指示返回结果是否返回解析信息。
+
 
