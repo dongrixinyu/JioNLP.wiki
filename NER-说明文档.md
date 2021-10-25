@@ -390,20 +390,20 @@ NER 的标注数据，经过模型训练后，预测得到的实体结果，两�
 >>> import time
 >>> import json
 >>> import jionlp as jio
->>> text = '张三赔偿李大花人民币车费601,293.11元，工厂费一万二千三百四十五元,利息9佰日元，打印费十块钱。'
+>>> text = '张三赔偿李大花人民币车费601,293.11元，工厂费大约一万二千三百四十五元,利息9佰日元，打印费十块钱。'
 >>> res = jio.ner.extract_money(text, with_parsing=False)
 >>> print(json.dumps(res, ensure_ascii=False, indent=4, separators=(',', ':')))
 
 # [{'text': '601,293.11元', 'offset': [12, 23], 'type': 'money'},
-#  {'text': '一万二千三百四十五元', 'offset': [27, 37], 'type': 'money'},
-#  {'text': '9佰日元', 'offset': [40, 44], 'type': 'money'},
-#  {'text': '十块钱', 'offset': [48, 51], 'type': 'money'}]
+#  {'text': '大约一万二千三百四十五元', 'offset': [27, 39], 'type': 'money'},
+#  {'text': '9佰日元', 'offset': [42, 46], 'type': 'money'},
+#  {'text': '人民币十块钱', 'offset': [50, 56], 'type': 'money'}]
 
 ```
 
-- 返回结果与 ner 格式相同，其中，`type`类型指示了该实体的具体类型，包括**时间点、时间范围、时间段，时间周期**四种类型。
+- 返回结果与 ner 格式相同，其中，`type`类型固定为`money`
 - 参数`with_parsing(bool)`用于指示返回结果是否返回解析信息。
 - `ret_all(bool)`: 某些货币金额表达，在大多数情况下并非表达货币金额，如 “几分” 之于 “他有几分不友善”，默认按绝大概率处理，
             即不返回此类伪货币金额表达，该参数默认为 False；若希望返回所有抽取到的货币金额表达，须将该参数置 True。
-
+- 该工具配合 `jio.parse_money`[parse_money说明](https://github.com/dongrixinyu/JioNLP/wiki/正则抽取与解析-说明文档#user-content-货币金额解析)使用。
 
