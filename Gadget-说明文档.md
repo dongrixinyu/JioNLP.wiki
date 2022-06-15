@@ -463,3 +463,30 @@ while n < 10:
 ```
 
 - 农历日期存在闰月与非闰月，若指定的闰月不存在，或其它日期不存在，则报错，如 ```jio.solar2lunar(1989, 9, 23, True)``` 1989年农历闰九月廿三，结果为不存在该日期。
+
+
+
+-----------------------------
+
+## 新词发现
+
+#### jio.new_word.new_word_discovery
+
+给定一个文本语料文档，返回其中发现的高可能性成词结果。
+
+```
+>>> import jionlp as jio
+>>> input_file = '/path/to/text_file.txt'
+
+>>> new_words_dict = jio.new_word.new_word_discovery(input_file)
+>>> print(new_words_dict)
+>>> print(jio.new_word.new_word_discovery.__doc__)
+
+# {'浑水': [34, 6.9],
+#  '贝壳': [28, 6.7],
+#  '证监会': [18, 5.8]}
+
+```
+
+- 其中，`input_file` 中应当包含纯文本，不同文本段由`\n`区分。返回的结果是一词典 dict，其中包含了词频和该词的左右信息熵。
+- 新词发现方法依然采用统计词汇的**内聚度(PMI点间互信息熵)**、以及与边界字的**分离度(词汇左右信息熵)** 进行统计。两个统计指标均有参数可控。分别为`min_mutual_information`和`min_entropy`。此外还有词频参数`min_freq`，指示在文本语料中，词频若低于该值，则属于罕见词汇，不具有统计意义，也不进行返回。
