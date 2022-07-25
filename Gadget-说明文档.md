@@ -160,7 +160,7 @@
 #### parse_id_card
 
 给定一个身份证号码，解析其对应的**省、市、县、出生年月、性别、校验码**
-
+- [**身份证号抽取与解析在线试用**](http://www.jionlp.com/jionlp_online/parse_id_card)
 ```
 >>> text = '52010320171109002X'
 >>> res = jio.parse_id_card(text)
@@ -301,7 +301,7 @@
 #### extract_keyphrase
 
 给定一段文本，返回其中的关键短语，默认为5个。
-
+- [**关键短语抽取在线试用**](http://www.jionlp.com/jionlp_online/extract_keyphrase)
 ```
 >>> import jionlp as jio
 >>> text = '朝鲜确认金正恩出访俄罗斯 将与普京举行会谈...'
