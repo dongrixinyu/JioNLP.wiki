@@ -65,7 +65,7 @@
 #### parse_location
 
 给定一个（地址）字符串，识别其中的**省、市、县三级地名**，指定参数```town_village(bool)```，可获取**乡镇、村、社区两级详细地名**，指定参数```change2new(bool)```可自动将旧地址转换为新地址。
-
+- [**地址解析在线试用**](http://www.jionlp.com/jionlp_online/parse_location)
 ```
 # 例 1
 >>> import jionlp as jio
