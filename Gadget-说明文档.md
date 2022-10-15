@@ -441,6 +441,26 @@ while n < 10:
 > 回译接口，集成多个公开免费试用机器翻译接 ...
 ```
 
+-----------------------------
+
+## 解析车牌号
+
+#### jio.parse_motor_vehicle_licence_plate
+
+给定一个车牌号，对其进行解析，若给定内容并非车牌号，将直接返回 None。
+
+```
+>>> import jionlp as jio
+>>> res = jio.extract_motor_vehicle_licence_plate('那车牌号多少来着？川A·23047B最近10分钟')
+>>> print(res)
+>>> res = jio.parse_motor_vehicle_licence_plate(res[0])
+>>> print(res)
+
+# ['川A·23047B']
+# {'car_loc': '川A', 'car_type': 'PEV', 'car_size': 'big'}
+```
+- 具体解析规则参考`print(jio.parse_motor_vehicle_licence_plate.__doc__)`
+
 
 -----------------------------
 
