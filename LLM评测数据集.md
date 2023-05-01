@@ -47,6 +47,12 @@
 #### 主观题
 - 主要覆盖写文章、写代码、写脚本、讲故事、完成用户知识咨询、特定主观问题咨询、考察模型输出陷入死循环，传统 NLP 任务等能力。
 
+### 加载数据集
+```
+>>> import jionlp as jio
+>>> llm_test = jio.llm_test_dataset_loader()
+>>> print(llm_test[15])
+```
 
 ### 测试结果
 
