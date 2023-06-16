@@ -7,13 +7,16 @@
 - 着眼点：考察 LLM 模型对人类用户的帮助效果、辅助能力，可否达到一个【智能助手】的水平。
 
 ### LLM 评测数据集各版本说明
-- [综合测试题1.0](https://github.com/dongrixinyu/JioNLP/blob/master/docs/LLM_jionlp_test/LLM_jionlp_test_1.0.md)
-- [综合测试题1.1](https://github.com/dongrixinyu/JioNLP/blob/master/docs/LLM_jionlp_test/LLM_jionlp_test_1.1.md)
+
+| 题库版本 | 说明 |
+|--------- |-----|
+| [综合测试题1.0](https://github.com/dongrixinyu/JioNLP/blob/master/docs/LLM_jionlp_test/LLM_jionlp_test_1.0.md) | 初版测试题，覆盖各方面的任务和模型能力 |
+| [综合测试题1.1](https://github.com/dongrixinyu/JioNLP/blob/master/docs/LLM_jionlp_test/LLM_jionlp_test_1.1.md) |优化初版的一些低质题，增加高价值应用能力|
 
 ### 加载数据集
 ```
 >>> import jionlp as jio
->>> llm_test = jio.llm_test_dataset_loader()
+>>> llm_test = jio.llm_test_dataset_loader(version='1.1')
 >>> print(llm_test[15])
 ```
 
@@ -21,6 +24,7 @@
 
 - 以下测试模型结果均有 pdf 版本截图供验证参考，可关注 【JioNLP】 公众号下载查阅。
 - 有一些模型需要提供邀请码才可测试，欢迎大家提供邀请码，或直接使用测试题进行测试。
+- 该份测试结果均基于 1.0 版本。
 
 | 模型 | 公司/机构 | 评分 | 日期 | 渠道  |
 |-----|--------|------|-------|-------|
