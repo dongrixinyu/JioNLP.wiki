@@ -28,6 +28,11 @@ prompt 主要包括简洁和详细几种，针对不同的模型和方式。
 
 ```
 
+- 输出：
+```
+{"time_string": "8月21日", "complete_time_string": "2022年8月21日", "time_type": "time_point"}
+```
+
 ### 简洁版，适用于微调
 
 ```
